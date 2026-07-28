@@ -2,7 +2,8 @@
 
 ## Pace
 
-About **520 focused hours** across 12 phases. Each phase lists an hour budget.
+About **545 focused hours** (Phase 00 refresh + 12 mastery phases). Each phase
+lists an hour budget.
 A “phase hour” is effort, not a deadline. If life or Python Mastery takes the
 week, resume later — do not stack two phase budgets into one sitting.
 
@@ -65,8 +66,14 @@ Add tools only when you understand their signal.
 - **Vapor** for one server phase (macOS is enough to develop and test)
 - Prefer portable SPM packages where the idea does not need UIKit/AppKit
 
+## Quizzes
+
+Only [Phase 00](phase-00/README.md) uses quizzes — short, self-graded, with
+answers at the bottom. They never block moving on if the mini-project proves
+the point. Later phases stay quiz-free.
+
 ## What we dropped (on purpose)
 
-Session journals, weekly hour tables, quizzes, formal review checklists, Core
-Data, and a long App Store / OSS ladder. Optional notes can live under
-`journal/` if useful.
+Session journals, weekly hour tables, formal review checklists, Core Data, and
+a long App Store / OSS ladder. Optional notes can live under `journal/` if
+useful.

@@ -1,11 +1,12 @@
 # Roadmap
 
-~520 focused hours across 12 phases. Advance when exit criteria are met, not
-when the hour budget is spent. Budgets are guides; slip absorbs into later
-phases — do not double load.
+~545 focused hours: **Phase 00 (~25h)** language refresh, then **12 mastery
+phases (~520h)**. Advance when exit criteria are met, not when the hour budget
+is spent. Budgets are guides; slip absorbs into later phases — do not double load.
 
 | Hours | Phase | Focus | Build |
 |---:|---|---|---|
+| 25 | [00](phase-00/README.md) | Language refresh (selective TSPL) | Quizzes + 3 mini-projects |
 | 40 | [01](phase-01/README.md) | Foundations & tooling | `devcheck`; ownership lab |
 | 35 | [02](phase-02/README.md) | Optionals, enums, control flow | Small CLI on enums / `Result` |
 | 35 | [03](phase-03/README.md) | Structs, classes, memory | Value-heavy domain model |
@@ -21,9 +22,15 @@ phases — do not double load.
 
 ## Portfolio (sharp, not huge)
 
+**Phase 00 (refresh):**
+
+- Enum CLI, value lab, result-kit (mini)
+
+**Mastery:**
+
 - `devcheck` — environment verifier
 - Ownership / value-semantics lab CLI
-- Enum-driven CLI
+- Enum-driven CLI (deeper than 00a)
 - Protocol-oriented domain library
 - Foundation CLI (files, dates, or process — pick one)
 - Concurrent fetcher *or* chat-style service — pick one
@@ -38,7 +45,7 @@ so you can read and judge that code.
 
 ## Books (use when a phase cites them)
 
-- *The Swift Programming Language* (Apple, free) — spine for language phases
+- *The Swift Programming Language* (Apple, free) — Phase 00 spine; later phases revisit
 - *Swift Concurrency by Example* (Hacking with Swift) — Phase 06
 - *Advanced Swift* (objc.io) — Phases 03–04, 06 as needed
 - Apple SwiftUI / SwiftData docs and tutorials — Phases 08–09

@@ -12,7 +12,7 @@ struct MasteryCLI {
 
     switch command {
     case "status":
-            print(MasteryStatus.report(), terminator: "")
+      print(MasteryStatus.report(), terminator: "")
     case "help", "--help", "-h":
       printUsage()
     default:

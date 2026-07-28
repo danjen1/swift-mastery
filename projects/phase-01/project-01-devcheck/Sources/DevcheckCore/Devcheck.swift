@@ -113,7 +113,7 @@ public struct Devcheck {
     [
       checkSwift(),
       checkExecutable(named: "git"),
-      // Remaining checks land in Phase 01:
+      // Still open: Xcode, git work tree, course Package.swift
       // checkXcode(),
       // checkGitWorkTree(),
       // checkCoursePackage(),

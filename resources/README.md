@@ -4,7 +4,7 @@ Pointers only — phases cite what to read when.
 
 ## Language
 
-- [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)
+- [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/) — Phase 00 spine ([reading plan](../phase-00/reading-plan.md))
 - [Swift.org docs](https://www.swift.org/documentation/)
 
 ## Concurrency

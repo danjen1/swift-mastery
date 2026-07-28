@@ -42,4 +42,6 @@ Exit codes: `0` all pass · `1` check failure · `2` bad CLI usage.
 | Git work tree | Open (Phase 01) |
 | Course `Package.swift` present | Open (Phase 01) |
 
-Design: [DESIGN.md](DESIGN.md). Phase work: [Phase 01](../../phase-01/README.md).
+Design: [DESIGN.md](DESIGN.md). Phase work: [Phase 01](../../../phase-01/README.md).
+
+SPM layout: see [project-00a-enum-cli](../../phase-00/project-00a-enum-cli/README.md) if targets are new to you.

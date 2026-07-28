@@ -1,6 +1,8 @@
 // swift-tools-version: 6.0
 import PackageDescription
 
+// Same layout as projects/phase-00/project-00a-enum-cli (library + CLI + tests).
+// See that package's commented Package.swift if SPM targets are new to you.
 let package = Package(
     name: "devcheck",
     platforms: [

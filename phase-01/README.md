@@ -10,7 +10,8 @@ verifier here, then go deep on the language.
 
 ## Learn
 
-- *The Swift Programming Language*: The Basics; Structures and Classes; Properties; Methods (selectively)
+- Revisit TSPL Structures and Classes / Properties / Methods / ARC as needed
+  (Phase 00 should already cover first contact)
 - Docs: value vs reference semantics, ARC at a practical level, modules/packages
 - Tool docs only as needed: SPM, `swift test`, `swift format`, Xcode
 
@@ -18,7 +19,7 @@ verifier here, then go deep on the language.
 
 ### 1. `devcheck`
 
-Project: [`projects/project-00-devcheck/`](../projects/project-00-devcheck/).
+Project: [`projects/phase-01/project-01-devcheck/`](../projects/phase-01/project-01-devcheck/).
 
 Answers: is this machine ready to work on Swift Mastery?
 
