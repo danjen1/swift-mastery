@@ -41,6 +41,7 @@ Language Reference (full grammar), Attributes deep dive, Macros, advanced owners
 
 ## How to read
 
-- Code along in a scratch package or playground — reading without typing fades fast.
+- Code along in [`scratch/`](scratch/) — one runnable target per block (`swift run block-a`, …).
+  Reading without typing fades fast.
 - When the book shows two styles, pick one and say why.
 - If a section feels redundant with something you already use daily, skim and spend the time on the quiz / build.

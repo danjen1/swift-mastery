@@ -1,7 +1,7 @@
 public enum MasteryStatus {
   public static let currentPhase = "Phase 00 — Language Refresh"
   public static let nextStep =
-    "phase-00/reading-plan.md (Block A); SPM walkthrough in projects/phase-00/project-00a-enum-cli"
+    "phase-00/scratch (swift run block-a) + reading-plan Block A; then quiz-a"
 
   public static func report() -> String {
     """

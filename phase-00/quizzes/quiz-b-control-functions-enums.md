@@ -1,6 +1,6 @@
 # Quiz B — Control Flow, Functions, Closures, Enums
 
-1. When do you prefer `guard` over nested `if`?
+1. When do you prefer `guard` over nested `if`? 
 2. What does `fallthrough` do in a Swift `switch`? When would you use it?
 3. Explain argument labels vs parameter names in a function signature.
 4. What does `inout` mean, and what call-site syntax does it require?

@@ -9,15 +9,18 @@ Refresh core Swift from *[The Swift Programming Language](https://docs.swift.org
 ## How this phase works
 
 1. Follow [reading-plan.md](reading-plan.md) block by block.
-2. After each block, take the matching quiz under `quizzes/` (self-graded; answers at the bottom).
-3. Build the mini-project named for that block when the plan says so.
-4. Move on when you can explain the block out loud — a low quiz score is a signal to re-read, not a gate.
+2. Type along in [`scratch/`](scratch/) (`swift run block-a` … `block-e`).
+3. After each block, take the matching quiz under `quizzes/` (self-graded; answers at the bottom).
+4. Build the mini-project named for that block when the plan says so.
+5. Move on when you can explain the block out loud — a low quiz score is a signal to re-read, not a gate.
 
 Quizzes exist **only in Phase 00**. The rest of the course stays quiz-free.
 
 ## Learn
 
 Selective TSPL chapters listed in the reading plan. Skip the Language Reference / grammar appendix until a later phase cites a topic.
+
+Scratch package (not portfolio): [`scratch/`](scratch/) — edit `Sources/BlockA/main.swift` (etc.) while you read.
 
 ## Build
 
