@@ -2,17 +2,18 @@
 
 ## Problem
 
-Practice enums with associated values by driving a tiny CLI from a `Command` (or similar) enum — not a pile of stringly `if`s.
+Practice enums with associated values by driving a tiny CLI from a `Command`
+enum — not a pile of stringly `if`s.
 
 ## Scope
 
 **In:**
 
-- Enum for commands (at least three cases; one with associated data)
-- Parse `CommandLine.arguments` into that enum (or a `Result`)
-- Print something useful per case
-- Non-zero exit on unknown input
-- At least one unit test for parsing
+- `Command` enum with three cases; `version` and `run` carry associated data
+- `CommandParser.parse` maps argv → `Result<Command, ParseError>`
+- `CommandOutput` turns each case into a printable string
+- Non-zero exit (`2`) on bad input
+- Unit tests for parsing and output (library only)
 
 **Out:**
 
@@ -21,20 +22,39 @@ Practice enums with associated values by driving a tiny CLI from a `Command` (or
 
 ## Interface
 
-Define your own. Keep `--help` / `help` working.
+```text
+enum-cli help | --help | -h
+enum-cli version | --version | -v
+enum-cli run <path>
+```
+
+Unknown / empty / `run` without a path → `error: …` on stderr, exit `2`.
 
 ## Design
 
-Put parsing + enum in a small library target if you want tests without launching the process. CLI target only prints and exits.
+| Piece | Role |
+|---|---|
+| `EnumCLICore` | `Command`, `ParseError`, `CommandParser`, `CommandOutput` |
+| `EnumCLICLI` | Drop argv[0], parse, print or exit |
+| `EnumCLICoreTests` | Call parser/output directly — no process spawn |
+
+Flow: argv → `CommandParser` → `Command` → `CommandOutput.message` → stdout.
 
 ## Failure behavior
 
-Unknown command → clear message, exit `1` or `2`.
+| Input | Result |
+|---|---|
+| no args | `.empty` |
+| unknown token | `.unknown` |
+| `run` with no path | `.missingArgument` |
+
+All failures print `error: <description>` and exit `2`.
 
 ## Test strategy
 
-Test parsing pure functions. Don’t require launching the executable in unit tests.
+Test pure parse + message helpers. Do not launch the executable in unit tests.
 
 ## Trade-off
 
-One alternative you rejected and why.
+Rejected putting parse + print in one `@main` file. A library target lets tests
+assert on `Result` values without spawning a process or scraping stdout.

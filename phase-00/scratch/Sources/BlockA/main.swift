@@ -6,206 +6,315 @@
 print("--- Block A scratch ---")
 
 // MARK: - The Basics
-// Try: let vs var, type in
+// Try: let vs var, type inference, Optionals (if let / guard let / ??)
 
-var currentLoginAttempt = 0
+// MARK: - Constants & Variables
+
 var environment = "development"
 let maximumNumberOfLoginAttempts: Int
 
 if environment == "development" {
-  maximumNumberOfLoginAttempts = 100
+    maximumNumberOfLoginAttempts = 100
 } else {
-  maximumNumberOfLoginAttempts = 10
+    maximumNumberOfLoginAttempts = 10
 }
 
-print("Hello ", terminator: "")  // prevents linebreak
-print("The current environment is \(environment)")
+var x = 0.0, y = 0.0, z = 0.0
 
-let http404Error = (404, "Not Found")  // tuple
-let (statusCode, statusMessage) = http404Error
-print("Status code is \(statusCode) & Status message is \(statusMessage)")
-let (justTheStatusCode, _) = http404Error
-print("The status code is \(justTheStatusCode)")
-let http200Status = (statusCode: 200, description: "OK")  // named tuple elements
+var welcomeMessage: String
+welcomeMessage = "Hello"
+
+var red, reen, blue: Double
+
+let π = 3.14159
+let 你好 = "你好世界"
+let 🐶🐮 = "dogcow"
+
+var friendlyWelcome = "Hello!"
+friendlyWelcome = "Bonjour!"
+
+print(friendlyWelcome)
+print(friendlyWelcome, terminator: "")
+print(" Moufor")
+
+print("The current value of friendlyWelcome is \(friendlyWelcome)")
+
+let cat = "🐱"; print(cat)
+
+print(UInt8.min)
+print(UInt8.max)
+
+typealias AudioSample = UInt16
+var maxAmplitudeFound = AudioSample.min
+
+print(maxAmplitudeFound)
+
+let http404error = (404, "Not Found")
+let (statusCode, statusMessage) = http404error
+print("The status code is \(statusCode)")
+print("The status message is \(statusMessage)")
+
+let (justTheStatusCode, _) = http404error
+print("The status cod is \(justTheStatusCode)")
+
+print("The status code is \(http404error.0)")
+print("The status message is \(http404error.1)")
+
+let http200Status = (statusCode: 200, description: "OK")
 print("The status code is \(http200Status.statusCode)")
+print("The status message is \(http200Status.description)")
 
 let possibleNumber = "123"
+let convertedNumber = Int(possibleNumber)
+
+print(type(of: convertedNumber))
+
+var serverResponseCode: Int? = 404
+serverResponseCode = nil
+
+var surveyAnswer: String?
 
 if let actualNumber = Int(possibleNumber) {
-  print("The string \"\(possibleNumber)\" has an integer value of \(actualNumber)")
+    print("The string \"\(possibleNumber)\" has an integer value of \(actualNumber)")
 } else {
-  print("The string \"\(possibleNumber)\" couldn't be converted to an integer")
-}
-
-let myNumber = Int(possibleNumber)
-
-if let myNumber {
-  print("My number is \(myNumber)")
+    print("The string \"\(possibleNumber)\" couldn't be converted to an integer")
 }
 
 let name: String? = nil
 let greeting = "Hello, " + (name ?? "friend") + "!"
 print(greeting)
 
-func canThrowAnError() throws {
-  // this function may or may not throw an error
-}
-
-do {
-  try canThrowAnError()
-  // no error was thrown
-} catch {
-  // an error was thrown
-}
-
-let age = 3
-assert(age >= 0, "A person's age can't be less than zero.")
-
 // MARK: - Basic Operators
 // Try: arithmetic, comparison, === vs == on a tiny class, nil-coalescing
 
-let (x, y) = (1, 2)
+let b = 10
+var a = 5
+a = b // a is now equal to 10
+
+let (r, s) = (1, 2) // x is equal to 1, and y is equal to 2
+
+var c = 1
+c += 1
 
 let contentHeight = 40
 let hasHeader = true
 let rowHeight = contentHeight + (hasHeader ? 50 : 20)
 
+let defaultColorName = "red"
+var userDefinedColorName: String?   // defaults to nil
+var colorNameToUse = userDefinedColorName ?? defaultColorName
+
 for index in 1...5 {
-  print("\(index) times 5 is \(index * 5)")
+    print("\(index) times 5 is \(index * 5)")
 }
 
 let names = ["Anna", "Alex", "Brian", "Jack"]
 let count = names.count
 for i in 0..<count {
-  print("Person \(i + 1) is called \(names[i])")
+    print("Person \(i + 1) is called \(names[i])")
 }
 
 for name in names[2...] {
-  print(name)
+    print(name)
 }
+
+for name in names[...2] {
+    print(name)
+}
+
+for name in names[..<2] {
+    print(name)
+}
+
 
 // MARK: - Strings and Characters
 // Try: interpolation, counting characters vs utf8.count, substring care
 
 let someString = "Some string literal value"
 let quotation = """
-  The White Rabbit put on his spectacles.  "Where shall I begin,
-  please your Majesty?" he asked.
+The White Rabbit put on his spectacles.  "Where shall I begin,
+please your Majesty?" he asked.
 
-  "Begin at the beginning," the King said gravely, "and go on
-  till you come to the end; then stop."
-  """
+"Begin at the beginning," the King said gravely, "and go on
+till you come to the end; then stop."
+"""
 
-let unusualMenagerie = "Koala 🐨, Snail 🐌, Penguin 🐧, Dromedary 🐪"
-print("unusualMenagerie has \(unusualMenagerie.count) characters")
+for character in "Dog!🐶" {
+    print(character)
+}
 
-let greeting1 = "Guten Tag!"
-var g = greeting1[greeting1.startIndex]  // G
-var exc = greeting1[greeting1.index(before: greeting1.endIndex)]  // !
-var u = greeting1[greeting1.index(after: greeting1.startIndex)]  // u
-let index = greeting1.index(greeting1.startIndex, offsetBy: 7)
-var a = greeting1[index]  // a
+let catCharacters: [Character] = ["C", "a", "t", "!", "🐱"]
+let catString = String(catCharacters)
+print(catString)
 
 var welcome = "hello"
-welcome.insert("!", at: welcome.endIndex)  // welcome now equals "hello!"
-welcome.insert(contentsOf: " there", at: welcome.index(before: welcome.endIndex))  // welcome now equals "hello there!"
+welcome.insert("!", at: welcome.endIndex)
+
+welcome.remove(at: welcome.index(before: welcome.endIndex))
+
+let range = welcome.index(welcome.endIndex, offsetBy: -4)..<welcome.endIndex
+welcome.removeSubrange(range)
 
 let romeoAndJuliet = [
-  "Act 1 Scene 1: Verona, A public place",
-  "Act 1 Scene 2: Capulet's mansion",
-  "Act 1 Scene 3: A room in Capulet's mansion",
-  "Act 1 Scene 4: A street outside Capulet's mansion",
-  "Act 1 Scene 5: The Great Hall in Capulet's mansion",
-  "Act 2 Scene 1: Outside Capulet's mansion",
-  "Act 2 Scene 2: Capulet's orchard",
-  "Act 2 Scene 3: Outside Friar Lawrence's cell",
-  "Act 2 Scene 4: A street in Verona",
-  "Act 2 Scene 5: Capulet's mansion",
-  "Act 2 Scene 6: Friar Lawrence's cell",
+    "Act 1 Scene 1: Verona, A public place",
+    "Act 1 Scene 2: Capulet's mansion",
+    "Act 1 Scene 3: A room in Capulet's mansion",
+    "Act 1 Scene 4: A street outside Capulet's mansion",
+    "Act 1 Scene 5: The Great Hall in Capulet's mansion",
+    "Act 2 Scene 1: Outside Capulet's mansion",
+    "Act 2 Scene 2: Capulet's orchard",
+    "Act 2 Scene 3: Outside Friar Lawrence's cell",
+    "Act 2 Scene 4: A street in Verona",
+    "Act 2 Scene 5: Capulet's mansion",
+    "Act 2 Scene 6: Friar Lawrence's cell"
 ]
 
 var act1SceneCount = 0
 for scene in romeoAndJuliet {
-  if scene.hasPrefix("Act 1") {
-    act1SceneCount += 1
-  }
+    if scene.hasPrefix("Act 1 ") {
+        act1SceneCount += 1
+    }
 }
 print("There are \(act1SceneCount) scenes in Act 1")
 
 var mansionCount = 0
 var cellCount = 0
 for scene in romeoAndJuliet {
-  if scene.hasSuffix("Capulet's mansion") {
-    mansionCount += 1
-  } else if scene.hasSuffix("Friar Lawrence's cell") {
-    cellCount += 1
-  }
+    if scene.hasSuffix("Capulet's mansion") {
+        mansionCount += 1
+    } else if scene.hasSuffix("Friar Lawrence's cell") {
+        cellCount += 1
+    }
 }
 print("\(mansionCount) mansion scenes; \(cellCount) cell scenes")
 
 // MARK: - Collection Types
 // Try: Array append vs copy, Dictionary optional lookup, Set membership
-// Make immutable collections if contents don't need to be mutated
 
 var someInts: [Int] = []
-var threeDoubles = Array(repeating: 0.0, count: 3)  // threeDoubles is of type [Double], and equals [0.0, 0.0, 0.0]
+print("someInts is of type [Int] with \(someInts.count) items.")
 
-var shoppingList: [String] = [
-  "Eggs",
-  "Milk",
-]  // array literal [String] is optional type is inferred
+someInts.append(3)
+
+var threeDoubles = Array(repeating: 0.0, count: 3)
+var anotherThreeDoubles = Array(repeating: 2.5, count: 3)
+var sixDoubles = threeDoubles + anotherThreeDoubles
+
+var shoppingList = [
+    "Eggs",
+    "Milk",
+]
+
+print("The shopping list contains \(shoppingList.count) items.")
+
+shoppingList.append("Flour")
+shoppingList += ["Baking Powder"]
+shoppingList += ["Chocolate Spread", "Cheese", "Butter"]
+
+var firstItem = shoppingList[0]
+print(firstItem)
+
+shoppingList[0] = "Six eggs"
+shoppingList[4...6] = ["Bananas", "Apples"]
+
+shoppingList.insert("Maple Syrup", at: 0)
+
+for item in shoppingList {
+    print(item)
+}
 
 for (index, value) in shoppingList.enumerated() {
-  print("Item \(index + 1): \(value)")
+    print("Item \(index + 1): \(value)")
 }
 
 var letters = Set<Character>()
 print("letters is of type Set<Character> with \(letters.count) items.")
 
-var favoriteGenres1: Set<String> = ["Rock", "Classical", "Hip hop"]
-var favoriteGenres: Set = ["Rock", "Classical", "Hip hop"]  // initialize Set with an arrray literal
+var favoriteGenres: Set<String> = ["Rock", "Classical", "Hip hop"]
+var favoriteGenresAgain: Set = ["Rock", "Classical", "Hip hop"]
 
-for genre in favoriteGenres.sorted() {
-  print("\(genre)")
+print("I have \(favoriteGenres.count) favorite music genres.")
+if favoriteGenres.isEmpty {
+    print("As far as music goes, I'm not picky.")
+} else {
+    print("I have particular music preferences.")
+}
+favoriteGenres.insert("Jazz")
+
+if let removedGenre = favoriteGenres.remove("Rock") {
+    print("\(removedGenre)? I'm over it.")
+} else {
+    print("I never much cared for that.")
+}
+
+if favoriteGenres.contains("Funk") {
+    print("I get up on the good foot.")
+} else {
+    print("It's too funky in here.")
+}
+
+for genre in favoriteGenres {
+    print("\(genre)")
 }
 
 let oddDigits: Set = [1, 3, 5, 7, 9]
 let evenDigits: Set = [0, 2, 4, 6, 8]
 let singleDigitPrimeNumbers: Set = [2, 3, 5, 7]
 
-print(oddDigits.union(evenDigits).sorted())  // [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
-print(oddDigits.intersection(evenDigits).sorted())  // []
-print(oddDigits.subtracting(singleDigitPrimeNumbers).sorted())  // [1, 9]
-print(oddDigits.symmetricDifference(singleDigitPrimeNumbers).sorted())  // [1, 2, 9]
 
-var namesOfIntegers: [Int: String] = [:]  // empty Dictionary
+print(oddDigits.union(evenDigits).sorted())
+// [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+print(oddDigits.intersection(evenDigits).sorted())
+// []
+print(oddDigits.subtracting(singleDigitPrimeNumbers).sorted())
+// [1, 9]
+print(oddDigits.symmetricDifference(singleDigitPrimeNumbers).sorted())
+// [1, 2, 9]
+
+let houseAnimals: Set = ["🐶", "🐱"]
+let farmAnimals: Set = ["🐮", "🐔", "🐑", "🐶", "🐱"]
+let cityAnimals: Set = ["🐦", "🐭"]
+
+print(houseAnimals.isSubset(of: farmAnimals))
+// true
+print(farmAnimals.isSuperset(of: houseAnimals))
+// true
+print(farmAnimals.isDisjoint(with: cityAnimals))
+// true
+
+var namesOfIntegers: [Int: String] = [:]
 namesOfIntegers[16] = "sixteen"
-print(namesOfIntegers.keys)
+var airports: [String: String] = ["YYZ": "Toronto Pearson", "DUB": "Dublin",]
 
-var airports: [String: String] = ["YYZ": "Toronto Pearson", "DUB": "Dublin"]  // Dictionary with Dictionary literal
-var airports2: [String: String] = ["YYZ": "Toronto Pearson", "DUB": "Dublin"]  // inferred typing
-
-var airports3 = [
-  "YYZ": "Toronto Pearson",
-  "DUB": "Dublin",
-]  // trailing comma
 airports["LHR"] = "London"
+airports["LHR"] = "London Heathrow"
 
 if let oldValue = airports.updateValue("Dublin Airport", forKey: "DUB") {
-  print("The old value for DUB was \(oldValue).")
+    print("The old value for DUB was \(oldValue).")
+}
+
+if let airportName = airports["DUB"] {
+    print("The name of the airport is \(airportName).")
+} else {
+    print("That airport isn't in the airports dictionary.")
 }
 
 if let removedValue = airports.removeValue(forKey: "DUB") {
-  print("The removed airport's name is \(removedValue).")
+    print("The removed airport's name is \(removedValue).")
 } else {
-  print("The airports dictionary doesn't contain a value for DUB.")
+    print("The airports dictionary doesn't contain a value for DUB.")
 }
 
-for (airportCode, airportName) in airports.sorted(by: { $0.key < $1.key }) {
-  print("\(airportCode): \(airportName)")
-}  // sorted Dictionary iteration
+for airportCode in airports.keys {
+    print("Airport code: \(airportCode)")
+}
 
-let airportCodes = [String](airports.keys)  // airportCodes is ["LHR", "YYZ"]
-let airportNames = [String](airports.values)  // airportNames is ["London Heathrow", "Toronto Pearson"]
+for airportName in airports.values {
+    print("Airport name: \(airportName)")
+}
 
-print([1, 2, 3, 4, 5].filter { $0 % 2 == 0 })
+let airportCodes = [String](airports.keys)
+let airportNames = [String](airports.values)
+
+
+

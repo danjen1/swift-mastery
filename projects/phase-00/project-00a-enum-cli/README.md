@@ -42,7 +42,7 @@ cd projects/phase-00/project-00a-enum-cli
 swift build                 # compile all targets
 swift test                  # build + run EnumCLICoreTests
 swift run enum-cli help     # build (if needed) + run the executable product
-swift run enum-cli --help   # only after you implement parsing for it
+swift run enum-cli --help
 ```
 
 Open **this folder** (or its `Package.swift`) in Xcode — not the course root —
@@ -58,18 +58,38 @@ swift build
 
 ```bash
 swift run enum-cli help
+swift run enum-cli version
 swift run enum-cli run ./path
-# your design
 ```
 
 ## Example
 
 ```text
-(replace once implemented)
+$ swift run enum-cli help
+enum-cli — tiny enum-driven CLI (Phase 00)
+
+Usage:
+  enum-cli help
+  enum-cli version
+  enum-cli run <path>
+
+Flags:
+  -h, --help       same as help
+  -v, --version    same as version
+
+$ swift run enum-cli version
+enum-cli 0.1.0
+
+$ swift run enum-cli run ./src
+would run at: ./src
+
+$ swift run enum-cli nope
+error: unknown command 'nope' (try: help)
+# exit code 2
 ```
 
 ## Status
 
-Stub with teaching comments — implement after reading-plan **Block B**.
+Done — reference implementation for Phase 00 layout (library + CLI + tests).
 
 Design: [DESIGN.md](DESIGN.md). Phase: [Phase 00](../../../phase-00/README.md).

@@ -29,8 +29,9 @@ project-NN-short-name/
 [phase-00/project-00a-enum-cli/README.md](phase-00/project-00a-enum-cli/README.md)
 (“From Xcode to the command line”) and its commented `Package.swift`.
 
-App phases (SwiftUI / SwiftData) may use an Xcode project or SPM iOS/macOS
-app target — still keep `README.md` + `DESIGN.md` at the project root.
+App phases (SwiftUI / SwiftData) may use an Xcode project or SPM app target for
+**iOS 27** or **macOS 27** — still keep `README.md` + `DESIGN.md` at the project
+root. Course CLIs use `.macOS(.v27)`.
 
 ## README.md (shared outline)
 

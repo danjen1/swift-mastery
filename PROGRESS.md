@@ -7,7 +7,7 @@ item.
 
 ## Phases
 
-- [~] Phase 00 — Language Refresh (25h)
+- [ ] Phase 00 — Language Refresh (25h)
 - [ ] Phase 01 — Foundations & Tooling (40h)
 - [ ] Phase 02 — Optionals, Enums & Control Flow (35h)
 - [ ] Phase 03 — Structs, Classes & Memory (35h)
@@ -23,7 +23,7 @@ item.
 
 ## Phase 00 checklist
 
-- [~] Baseline self-assessment (`journal/01-baseline.md`)
+- [ ] Baseline self-assessment (`journal/01-baseline.md`)
 - [ ] Block A read + [quiz-a](phase-00/quizzes/quiz-a-basics.md)
 - [ ] Block B read + [quiz-b](phase-00/quizzes/quiz-b-control-functions-enums.md)
 - [ ] `project-00a-enum-cli` implemented with tests

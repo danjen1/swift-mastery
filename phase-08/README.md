@@ -15,8 +15,9 @@ trust. Prefer understanding over stacking modifiers.
 
 ## Build
 
-One focused multi-screen app (macOS *or* iOS first; don’t chase both platforms
-in v1). Examples: task list, habit tracker, cleaning schedule viewer.
+One focused multi-screen app targeting **iOS 27** *or* **macOS 27** first;
+don’t chase both platforms in v1. Examples: task list, habit tracker, cleaning
+schedule viewer.
 
 Must include:
 

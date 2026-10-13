@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.4
 import PackageDescription
 
 // Same layout as projects/phase-00/project-00a-enum-cli (library + CLI + tests).
@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "devcheck",
     platforms: [
-        .macOS(.v14),
+        .macOS(.v27),
     ],
     products: [
         .executable(name: "devcheck", targets: ["DevcheckCLI"]),

@@ -1,11 +1,11 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.4
 import PackageDescription
 
 // Code-along package for Phase 00 reading blocks.
 // One executable per block — open the matching Sources/BlockX file and type.
 let package = Package(
     name: "phase-00-scratch",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v27)],
     products: [
         .executable(name: "block-a", targets: ["BlockA"]),
         .executable(name: "block-b", targets: ["BlockB"]),

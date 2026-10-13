@@ -16,7 +16,7 @@ much about storage.
 ## Build
 
 Add SwiftData to the Phase 08 app (preferred) or build a small sibling that
-shares the same domain.
+shares the same domain. Keep the same OS target (**iOS 27** or **macOS 27**).
 
 Include:
 

@@ -1,4 +1,4 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.4
 // ↑ First line matters: tells SPM which PackageDescription API this file uses.
 
 import PackageDescription
@@ -9,8 +9,8 @@ let package = Package(
     // Package name — used in identity; does not have to match the folder name.
     name: "enum-cli",
 
-    // Minimum OS this package supports. macOS 14 is fine for course CLIs.
-    platforms: [.macOS(.v14)],
+    // Minimum OS this package supports. Course CLIs target macOS 27.
+    platforms: [.macOS(.v27)],
 
     // Products = things a *dependent* package (or `swift run`) can use.
     // Targets = compilation units. Products point at one or more targets.

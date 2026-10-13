@@ -1,11 +1,11 @@
-// swift-tools-version: 6.0
+// swift-tools-version: 6.4
 import PackageDescription
 
 // Same layout as project-00a-enum-cli (library + executable + tests).
 // Read that package's Package.swift + README for the Xcode→SPM walkthrough.
 let package = Package(
     name: "result-kit",
-    platforms: [.macOS(.v14)],
+    platforms: [.macOS(.v27)],
     products: [
         .executable(name: "result-kit", targets: ["ResultKitCLI"]),
         .library(name: "ResultKitCore", targets: ["ResultKitCore"]),

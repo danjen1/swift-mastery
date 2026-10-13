@@ -14,12 +14,9 @@ struct EnumCLICLI {
 
         switch CommandParser.parse(args) {
         case .success(let command):
-            // TODO: handle each Command case (print help text, version, etc.)
-            print("stub: \(command)")
+            print(CommandOutput.message(for: command))
         case .failure(let error):
-            // Write errors to stderr so stdout stays clean for real output later.
             fputs("error: \(error)\n", stderr)
-            // Exit codes: 0 success; non-zero failure. 2 often means bad usage.
             Foundation.exit(2)
         }
     }

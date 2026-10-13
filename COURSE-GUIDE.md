@@ -62,9 +62,12 @@ Add tools only when you understand their signal.
 
 ## Platforms
 
-- **macOS + iOS** for SwiftUI / SwiftData work
-- **Vapor** for one server phase (macOS is enough to develop and test)
+- **Course CLIs** target **macOS 27** (`platforms: [.macOS(.v27)]`; requires
+  `swift-tools-version: 6.4`)
+- **SwiftUI / SwiftData** (Phases 08–09): **iOS 27** and/or **macOS 27** — pick one platform for v1
+- **Vapor** for one server phase (macOS 27 is enough to develop and test)
 - Prefer portable SPM packages where the idea does not need UIKit/AppKit
+- Use current stable **Xcode** / SDK that ships with those OS releases
 
 ## Quizzes
 
