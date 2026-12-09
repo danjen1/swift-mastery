@@ -39,7 +39,7 @@ require_container_service() {
 }
 
 container_exists() { container inspect "${container_name}" >/dev/null 2>&1; }
-container_running() { container list --quiet | grep -qx "${container_name}"; }
+container_running() { grep -qx "${container_name}" <<<"$(container list --quiet)"; }
 
 postgres_ready() {
   container exec "${container_name}" pg_isready -U "${postgres_user}" -d "${app_db}" >/dev/null 2>&1
