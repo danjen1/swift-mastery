@@ -1,35 +1,54 @@
-# Phase 08 — SwiftUI
+# Phase 08 — Server-side Swift (Vapor)
 
-**Hours:** ~55 · **Build:** one sharp multi-screen app
+**Hours:** ~50 · **Project:** `notes-api` (in memory)
 
 ## Goal
 
-Build UI as data-driven views: state ownership, navigation, and previews you
-trust. Prefer understanding over stacking modifiers.
+Build a small, correct JSON API in Swift with Vapor: routing, `Content`
+decoding and validation, status codes, errors, middleware, and tests
+that don't need a running server.
 
 ## Learn
 
-- Apple SwiftUI tutorials / docs: state, binding, environment, navigation
-- Optional: *Thinking in SwiftUI* for mental models
-- Previews and `#Preview` as a feedback loop
+- [Vapor docs](https://docs.vapor.codes/): getting started, routing, content, validation, errors, middleware, testing
+- [Swift on Server](https://www.swift.org/documentation/server/) guides
+- Book option: *Server-Side Swift with Vapor* (Kodeco)
+- [MDN: HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
+- Alternative to know about: [Hummingbird](https://docs.hummingbird.codes/) (lighter framework)
 
 ## Build
 
-One focused multi-screen app targeting **iOS 27** *or* **macOS 27** first;
-don’t chase both platforms in v1. Examples: task list, habit tracker, cleaning
-schedule viewer.
+### Project 08 — `notes-api`
 
-Must include:
+`projects/08-notes-api` (start from `vapor new` or a plain package with the
+Vapor dependency). The same API is built in every language course.
 
-- Clear ownership of source-of-truth state (`@State` / `@Observable` as appropriate)
-- Navigation that you can explain
-- At least one reusable view with a deliberate API
-- Previews for main screens
+| Method | Path | Result |
+|---|---|---|
+| `POST` | `/notes` | 201 + note; 422 on invalid input |
+| `GET` | `/notes?tag=x&limit=20&offset=0` | 200 + list |
+| `GET` | `/notes/:id` | 200, or 404 |
+| `PATCH` | `/notes/:id` | 200, 404, or 422 |
+| `DELETE` | `/notes/:id` | 204, or 404 |
+| `GET` | `/healthz` | 200 `{"status": "ok"}` |
 
-Persistence can be fake in-memory until Phase 09.
+A note: `id`, `title` (1–200 chars), `body`, `tags` (lowercase words),
+`createdAt`, `updatedAt`.
+
+- A `NotesRepository` protocol with an in-memory implementation (an `actor`)
+- Request DTOs separate from the stored model; validation with Vapor's `Validatable`
+- Errors use one JSON shape: `{"error": {"code": "not_found", "message": "..."}}` (custom `ErrorMiddleware` or `AbortError`)
+- Logging middleware: method, path, status, duration
+- Tests with `VaporTesting` (`app.testing().test(...)`): happy path, 404,
+  validation error, tag filter, pagination
 
 ## Done when
 
-- You can explain where each piece of state lives and why
-- App runs in Simulator or as a Mac app from a clean scheme
-- You can rebuild a screen from the model upward without copying a tutorial
+- All endpoints behave as in the table, with tests
+- You can trace a request: SwiftNIO → Vapor routing → middleware → your handler → response
+- You can explain how `Content` decodes JSON and where validation runs
+- You can explain 400 vs 404 vs 409 vs 422
+
+## Skip
+
+Databases (Phase 09), Leaf templates, WebSockets.

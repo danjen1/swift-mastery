@@ -1,27 +1,42 @@
 # Resources
 
-Pointers only — phases cite what to read when.
+What to use, roughly in course order. Phases say exactly which parts to read.
 
-## Language
+## Books (Apple Books, online, or print)
 
-- [The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/) — Phase 00 spine ([reading plan](../phase-00/reading-plan.md))
-- [Swift.org docs](https://www.swift.org/documentation/)
+| Book | Use in |
+|---|---|
+| *The Swift Programming Language* (Apple), free in Apple Books and [online](https://docs.swift.org/swift-book/) | 00–07, the spine |
+| *Advanced Swift* (objc.io) | 03–04, 07 |
+| *Swift Concurrency by Example* (Hacking with Swift) | 07 |
+| *Server-Side Swift with Vapor* (Kodeco) | 08–09 (optional) |
+| *Thinking in SwiftUI* (objc.io) | 10 |
 
-## Concurrency
+## Official docs
 
-- [Swift Concurrency by Example](https://www.hackingwithswift.com/quick-start/concurrency)
-- Apple: structured concurrency, actors, `Sendable`
+- [Swift.org documentation](https://www.swift.org/documentation/) · [Standard Library](https://developer.apple.com/documentation/swift) · [Foundation](https://developer.apple.com/documentation/foundation)
+- [Swift Testing](https://developer.apple.com/documentation/testing) · [Swift Package Manager](https://docs.swift.org/swiftpm/documentation/packagemanagerdocs/) · [Argument Parser](https://github.com/apple/swift-argument-parser)
+- [Vapor](https://docs.vapor.codes/) · [SwiftUI](https://developer.apple.com/documentation/swiftui) · [SwiftData](https://developer.apple.com/documentation/swiftdata)
+- [WWDC videos](https://developer.apple.com/videos/) (named in each phase)
 
-## UI & data
+## Courses (optional)
 
-- [SwiftUI](https://developer.apple.com/xcode/swiftui/)
-- [SwiftData](https://developer.apple.com/xcode/swiftdata/)
+- [Stanford CS193p: Developing Apps for iOS](https://cs193p.stanford.edu/) (free): Phase 10
+- [Hacking with Swift: 100 Days of Swift / SwiftUI](https://www.hackingwithswift.com/100) (free): 00–03, 10
+- [Apple: Develop in Swift tutorials](https://developer.apple.com/tutorials/develop-in-swift): 10
+- Coursera: [Meta iOS Developer](https://www.coursera.org/professional-certificates/meta-ios-developer), SwiftUI courses only
 
-## Server
+## Video
 
-- [Vapor documentation](https://docs.vapor.codes/)
+- [Sean Allen](https://www.youtube.com/@seanallen): clear Swift and SwiftUI topics
+- [Paul Hudson (Hacking with Swift)](https://www.youtube.com/@twostraws)
+- [Point-Free](https://www.pointfree.co/): advanced design (paid; optional)
 
-## Books (optional spine)
+## Drills
 
-- *Advanced Swift* (objc.io)
-- *Thinking in SwiftUI* (objc.io)
+- [Exercism Swift track](https://exercism.org/tracks/swift) (`brew install exercism`). Keep exercises outside this repo.
+
+## Tools
+
+- PostgreSQL via [Apple container](https://github.com/apple/container): `tools/pg.sh` (Phase 09)
+- Xcode Instruments, [package-benchmark](https://github.com/ordo-one/package-benchmark), [hyperfine](https://github.com/sharkdp/hyperfine) (Phase 11)

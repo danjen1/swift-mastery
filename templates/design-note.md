@@ -1,31 +1,29 @@
-# Design Note — Project Name
+# Design note: name
+
+Half a page. Write it before building anything over ~30 minutes of work.
 
 ## Problem
 
-What problem does this solve?
+What problem does this solve, for whom?
 
 ## Scope
 
-**In:**  
+**In:**
 
-**Out:**  
+**Out:**
 
 ## Interface
 
-Commands, inputs, outputs, or public APIs.
+Commands, inputs and outputs, or public functions.
 
 ## Design
 
-Responsibilities, data flow, important types.
+Main types, modules, and how data flows between them.
 
-## Failure behavior
+## Failures
 
-Expected failures and how the user sees them.
-
-## Test strategy
-
-What you will test — and what you will not.
+What can go wrong, and what the user sees.
 
 ## Trade-off
 
-One alternative you rejected and why.
+One alternative you rejected, and why.

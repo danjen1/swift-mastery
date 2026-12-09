@@ -1,11 +1,10 @@
-# Contribution Workflow
+# Workflow
 
-1. Short-lived branch
-2. Design note for non-trivial work
-3. Tests with the implementation
-4. `swift test` and `swift format lint --recursive Sources Tests` (plus the project’s own package when working under `projects/`)
-5. Self-review the diff
-6. Commit one coherent change (imperative subject)
-7. Open a PR when you want a second set of eyes
+1. Create a short-lived branch per project or slice.
+2. Write a design note for anything non-trivial.
+3. Write tests alongside the code.
+4. Before committing: `swift format lint -r Sources Tests && swift test` in the project
+5. Read your own diff.
+6. Commit one coherent change with an imperative subject line.
 
-Never commit secrets, `.env`, DerivedData, `.build/`, or editor junk.
+Never commit secrets, `.env` files, `.build/`, `DerivedData/`, or `xcuserdata/`.

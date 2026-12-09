@@ -1,31 +1,65 @@
-# Phase 05 — Errors & Standard Library
+# Phase 05 — Errors, Files & Foundation
 
-**Hours:** ~35 · **Build:** one solid Foundation CLI
+**Hours:** ~40 · **Projects:** `organize`, `devcheck`
 
 ## Goal
 
-Throw and handle errors cleanly; use enough Foundation / standard library to
-build tools without grabbing a package for every chore.
+Build tools that touch the real system with Foundation: files, URLs,
+processes, dates, and logs, with errors a user can act on.
 
 ## Learn
 
-- *The Swift Programming Language*: Error Handling; nested types as needed
-- Docs: `FileManager`, `Data`, `URL`, `Date`/`Calendar`, `Process` (as needed)
-- Typed throws only if your toolchain makes them natural — don’t force fashion
+- TSPL: [Error Handling](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling) (again), including typed throws (`throws(MyError)`)
+- Foundation: [`FileManager`](https://developer.apple.com/documentation/foundation/filemanager), [`URL`](https://developer.apple.com/documentation/foundation/url), [`Process`](https://developer.apple.com/documentation/foundation/process), [`Date`](https://developer.apple.com/documentation/foundation/date)
+- [Swift System](https://github.com/apple/swift-system) and [Subprocess](https://github.com/swiftlang/swift-subprocess) (newer, nicer process API)
+- [`swift-log`](https://github.com/apple/swift-log) or [`os.Logger`](https://developer.apple.com/documentation/os/logger)
+- [`LocalizedError`](https://developer.apple.com/documentation/foundation/localizederror) for user-facing messages
 
 ## Build
 
-**Choose one** Foundation-heavy CLI:
+### Project 05a — `organize`
 
-- Backup / sync a folder with a dry-run mode, or
-- Log / CSV summarizer, or
-- Static file indexer
+Tidies a folder by moving files into subfolders by type. `projects/05-organize`.
 
-Focus on clear error surfaces (`LocalizedError` or equivalent), exit codes, and
-tests with temporary directories.
+```text
+$ swift run organize ~/Downloads
+would move  report.pdf   -> documents/report.pdf
+would move  photo.jpg    -> images/photo.jpg
+skip        notes        (no extension)
+3 files, 2 to move. Run with --apply to move them.
+```
+
+- **Dry run by default.** Only `--apply` changes anything.
+- Rules (extension → folder) are built in, optionally overridden by a JSON file (`--rules`)
+- Name collisions never overwrite; add a suffix (`photo (1).jpg`)
+- An `OrganizeError` enum conforming to `LocalizedError`. Exit codes: 0 ok, 1 some files failed, 2 bad usage.
+- `--verbose` logs each decision
+- Tests use a temporary directory: dry run changes nothing, apply moves, collision gets a suffix, bad rules file gives a clear error
+
+### Project 05b — `devcheck` (small, ~5h)
+
+Checks this machine is ready for the course. `projects/05-devcheck`.
+
+```text
+$ swift run devcheck
+[PASS] swift         6.4
+[PASS] xcode-select  /Applications/Xcode-beta.app/Contents/Developer
+[PASS] git           2.51.0
+[FAIL] container     not found on PATH
+```
+
+- Each check runs a command and reports PASS or FAIL with what it found
+- Checks: `swift --version`, `xcode-select -p` (must not be CommandLineTools), `git`, `container`
+- Exit 0 only if every check passes; `--verbose` prints full output
+- Test output parsing with plain strings; no real processes in unit tests
 
 ## Done when
 
-- Failures are typed or enumerated enough to test
-- Happy path and at least two failure modes have tests
-- You can explain when to use `Result` vs `throws` in this project
+- `organize` never changes anything without `--apply`, and tests prove it
+- You can explain `throws`, `try?`, `try!`, `rethrows`, and typed throws
+- You can explain `defer`
+- `devcheck` passes on your machine
+
+## Skip
+
+File coordination, sandboxed app file access (that's for apps).

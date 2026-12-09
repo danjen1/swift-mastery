@@ -1,31 +1,42 @@
-# Phase 06 — Concurrency
+# Phase 06 — Testing in Depth
 
-**Hours:** ~50 · **Build:** one structured-concurrency service
+**Hours:** ~30 · **Build:** harden earlier projects
 
 ## Goal
 
-Write cancellation-safe concurrent code with `async`/`await`, tasks, and actors.
-Read concurrent Swift without guessing who owns the state.
+Choose test boundaries on purpose. Use Swift Testing's parameterized tests,
+traits, and suites well, and know when XCTest is still needed.
 
 ## Learn
 
-- *Swift Concurrency by Example* (core chapters)
-- Apple: structured concurrency, actors, `Sendable`
-- *Advanced Swift* concurrency material selectively
+- [Swift Testing docs](https://developer.apple.com/documentation/testing): parameterized tests, traits (`.tags`, `.disabled`, `.timeLimit`), suites, `confirmation`, exit tests
+- WWDC video: "Go further with Swift Testing"
+- [Migrating from XCTest](https://developer.apple.com/documentation/testing/migratingfromxctest)
+- Code coverage: `swift test --enable-code-coverage` and `xcrun llvm-cov report`
+- [swift-snapshot-testing](https://github.com/pointfreeco/swift-snapshot-testing) (optional)
 
 ## Build
 
-**Choose one:**
+Improve tests on **`todo`, `kvstore`, and `organize`**:
 
-- Concurrent URL fetcher (bounded concurrency, timeouts, clear failure report), or
-- Small async chat-style in-process service (connect, broadcast, clean shutdown)
-
-Focus on correctness under cancel, not feature count. Prefer actors or isolated
-state over ad-hoc locks.
+- Parameterized tests wherever there are several similar cases
+- A **randomized property-style test** in each (Swift has no built-in property
+  testing, so generate random inputs with a seeded generator), e.g.:
+  - `kvstore`: random set/delete sequences leave both stores in the same state
+  - `todo`: save then load returns the same list
+  - `convert`: A → B → A returns the original (within tolerance)
+- Tag slow or filesystem tests and run them separately (`swift test --filter`)
+- Read a coverage report and close one gap that matters
+- Rewrite one brittle test (it checks *how* rather than *what*)
+- Add a **Test strategy** section to each project's README
+- Optional: a GitHub Actions workflow on a macOS runner running `swift test`
 
 ## Done when
 
-- You can explain tasks vs threads at a practical level
-- Shutdown / cancellation does not leak work in the happy path
-- Tests cover at least one concurrency edge (timeout, cancel, or race you fixed)
-- You can say why a type is `Sendable` (or why it isn’t)
+- Each of the three projects has a randomized test
+- You can explain unit vs integration tests and when a fake beats a mock
+- You can explain what coverage does and does not tell you
+
+## Skip
+
+UI tests (Phase 10), mocking frameworks.

@@ -1,31 +1,56 @@
-# Phase 02 — Optionals, Enums & Control Flow
+# Phase 02 — Functions, Closures, Optionals & Enums
 
-**Hours:** ~35 · **Build:** small enum-driven CLI
+**Hours:** ~35 · **Project:** `convert`
 
 ## Goal
 
-Make optionals, enums (especially with associated values), `Result`, and
-pattern matching feel natural — not something you dodge with force unwraps.
+Write clear functions and closures, use optionals without force-unwrapping,
+and model choices with enums that carry data. Use collections and
+higher-order functions (`map`, `filter`, `reduce`, `sorted(by:)`) fluently.
 
 ## Learn
 
-- *The Swift Programming Language*: Optionals; Enumerations; Control Flow; Error Handling intro
-- Docs: `Optional`, `Result`, `guard` vs nested `if`
+- TSPL: [Closures](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures), [Enumerations](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/enumerations), [Optional Chaining](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/optionalchaining), [Collection Types](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes) (again)
+- [Swift Standard Library: `Dictionary`](https://developer.apple.com/documentation/swift/dictionary), [`Result`](https://developer.apple.com/documentation/swift/result)
+- Hacking with Swift: [100 Days of Swift](https://www.hackingwithswift.com/100) closures days
+- Exercism Swift: `list-ops`, `flatten-array`, `sublist`
 
 ## Build
 
-One small CLI (pick a domain you care about) where the **core model is an
-enum** with associated values — e.g. commands, parse outcomes, or a tiny state
-machine.
+### Project 02 — `convert`
 
-Also do:
+Unit converter. `projects/02-convert`.
 
-- Rewrite a force-unwrap path into `guard` / `flatMap` / `Result`
-- Exhaustive `switch` that the compiler enforces when you add a case
-- Nested optional vs clearly named enum cases — pick the clearer one and say why
+```text
+$ swift run convert 10 km mi
+10 km = 6.21371 mi
+$ swift run convert 100 F C
+100 F = 37.7778 C
+$ swift run convert --list
+length: m, km, cm, mm, mi, ft, in
+mass:   g, kg, lb, oz
+temp:   C, F, K
+```
+
+- A **table** of units, not a chain of `if`s: `[String: Unit]` where each unit
+  has a category (an `enum`) and a conversion
+- Conversion is an enum with associated values:
+  `.linear(factor: Double)` or `.custom(toBase: (Double) -> Double, fromBase: (Double) -> Double)`
+- Converting across categories throws a typed error, never crashes
+- No `!` force unwraps anywhere; use `guard let` and `??`
+- `--list` prints categories in a stable order
+- Parameterized tests (`@Test(arguments:)`)
+
+Also compare with Foundation's [`Measurement`](https://developer.apple.com/documentation/foundation/measurement)
+and write two sentences on when you'd use it instead.
 
 ## Done when
 
-- No force unwraps outside an explained test or truly impossible case
-- You can explain `Optional` as an enum
-- CLI has tests for success and failure paths
+- `convert` passes parameterized tests, including errors
+- You can explain escaping vs non-escaping closures and capture lists
+- You can explain why an optional is just an enum (`.some`/`.none`)
+- You can explain exhaustive `switch` and why it's a safety feature
+
+## Skip
+
+Generics beyond the standard library (Phase 04), result builders.

@@ -1,31 +1,36 @@
-# Phase 11 — Vapor
+# Phase 11 — Performance
 
-**Hours:** ~55 · **Build:** one small HTTP API
+**Hours:** ~35 · **Build:** profile-guided fix on an earlier project
 
 ## Goal
 
-Stand up a real server Swift service: routes, validation, persistence (Fluent
-or a thin alternative), and tests. Enough to read and modify Vapor code with
-confidence.
+Measure first, change second, and state the trade-off. Learn where Swift
+spends time: ARC traffic, copies, existential boxing, allocation, and main-thread work.
 
 ## Learn
 
-- Vapor docs: routing, content, validation, Fluent (or equivalent), testing
-- Align async habits with Phase 06
+- Instruments: Time Profiler, Allocations, and the SwiftUI template (`xcrun xctrace` or Xcode → Product → Profile)
+- [package-benchmark](https://github.com/ordo-one/package-benchmark) for repeatable benchmarks
+- WWDC videos: "Explore Swift performance", "Analyze heap memory", "Demystify SwiftUI performance"
+- Release builds: `swift build -c release`; whole-module optimization
+- [hyperfine](https://github.com/sharkdp/hyperfine) for whole-command timing
 
 ## Build
 
-One small JSON API (e.g. jobs, notes, or inventory). Include:
+Pick **`logstats`** (recommended) or a slow screen in **`NotesApp`**:
 
-- CRUD for one primary resource
-- Input validation with clear 4xx bodies
-- Persistence (SQLite is fine)
-- Application tests that hit routes without manual clicking
-
-Deploy is optional; local correctness matters more.
+1. Add a repeatable benchmark (fixed-seed input, or a scripted UI scenario)
+2. Profile with Instruments and find the real hotspot
+3. Fix it: fewer copies, `some` instead of `any`, less ARC churn, UTF-8 views
+   instead of `String` operations, or moving work off the main actor
+4. Re-measure. Add a before/after table and one paragraph on the trade-off to the README.
 
 ## Done when
 
-- `swift test` covers happy path and validation failure
-- You can explain request → route → model → response
-- You know what you’d add next for auth — without building a full auth product
+- The benchmark is repeatable and shows the change
+- The change is backed by profiler evidence
+- You can say what got worse (memory, readability, complexity)
+
+## Skip
+
+`unsafe` pointers for speed without evidence.

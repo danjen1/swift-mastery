@@ -1,46 +1,57 @@
 # Phase 00 — Language Refresh
 
-**Hours:** ~25 · **Build:** three tiny prove-it packages
+**Hours:** ~25 · **Project:** `wordcount`
 
 ## Goal
 
-Refresh core Swift from *[The Swift Programming Language](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/)* before the mastery phases. Selective reading — not the whole book. Prove understanding with short quizzes and three mini-projects.
-
-## How this phase works
-
-1. Follow [reading-plan.md](reading-plan.md) block by block.
-2. Type along in [`scratch/`](scratch/) (`swift run block-a` … `block-e`).
-3. After each block, take the matching quiz under `quizzes/` (self-graded; answers at the bottom).
-4. Build the mini-project named for that block when the plan says so.
-5. Move on when you can explain the block out loud — a low quiz score is a signal to re-read, not a gate.
-
-Quizzes exist **only in Phase 00**. The rest of the course stays quiz-free.
+Get comfortable writing small Swift programs: constants and variables,
+strings, arrays, dictionaries, control flow, functions, optionals, and
+reading a file. Prove it with one tiny, tested command-line tool.
 
 ## Learn
 
-Selective TSPL chapters listed in the reading plan. Skip the Language Reference / grammar appendix until a later phase cites a topic.
+*The Swift Programming Language* (free in Apple Books, or online), selectively:
 
-Scratch package (not portfolio): [`scratch/`](scratch/) — edit `Sources/BlockA/main.swift` (etc.) while you read.
+| Block | Hours | Read | Drill (Exercism Swift) |
+|---|---:|---|---|
+| A | 6 | [The Basics](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/thebasics), [Basic Operators](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/basicoperators), [Strings and Characters](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/stringsandcharacters) | `hello-world`, `leap`, `raindrops` |
+| B | 6 | [Collection Types](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/collectiontypes), [Control Flow](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/controlflow) | `isogram`, `pangram`, `word-count` |
+| C | 6 | [Functions](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/functions), [Closures](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/closures), [Enumerations](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/enumerations) | `acronym`, `grains` |
+| D | 4 | [Structures and Classes](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/classesandstructures), [Error Handling](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling) (first look) | `bank-account` |
+
+- Video (optional): [Hacking with Swift: 100 Days of Swift](https://www.hackingwithswift.com/100) days 1–15, or [Sean Allen](https://www.youtube.com/@seanallen) for any topic that doesn't click
+- Swift Playgrounds or a scratch `swift run` package is fine for typing examples
 
 ## Build
 
-Stubs live under `projects/phase-00/`:
+### Project 00 — `wordcount`
 
-| Project | After block | Idea |
-|---|---|---|
-| [`project-00a-enum-cli`](../projects/phase-00/project-00a-enum-cli/) | B | Enum-driven command CLI (SPM walkthrough) |
-| [`project-00b-value-lab`](../projects/phase-00/project-00b-value-lab/) | C | Value vs reference demos |
-| [`project-00c-result-kit`](../projects/phase-00/project-00c-result-kit/) | D | Small `throws` + protocol library |
+A small `wc`-style tool. `projects/00-wordcount` (`swift package init --type executable --name wordcount`).
 
-Each stub has `README.md` + `DESIGN.md` + a minimal package. Fill them in; keep scope tiny.
+```text
+$ swift run wordcount notes.txt todo.txt
+  12   87   512 notes.txt
+   4   20   101 todo.txt
+  16  107   613 total
+```
+
+- Count **lines, words, characters** for each file given
+- Print a `total` row when there is more than one file
+- Read standard input when no files are given (`readLine()` in a loop)
+- Flags `-l`, `-w`, `-c` to show only some columns (parse `CommandLine.arguments` by hand this time)
+- A missing file prints an error to stderr, the others still print, exit code 1
+- Put counting in `func count(_ text: String) -> Counts` in a library target
+  (`WordCountCore`) and test it with Swift Testing: empty text, no trailing newline, many spaces
+
+**Stretch:** `--top N` prints the N most common words.
 
 ## Done when
 
-- Baseline filled: [`journal/01-baseline.md`](../journal/01-baseline.md)
-- All five quizzes attempted (re-take weak spots once if you want)
-- Three mini-projects build, have at least one real test each, and you can explain them without notes
-- You can describe optionals-as-enums, `struct` vs `class`, a simple protocol + generic, and `async` at overview level
+- `wordcount` works on files and stdin, with tests passing
+- You can explain `let` vs `var`, and optionals (`if let`, `guard let`, `??`)
+- You can explain why `String.count` counts grapheme clusters (try `"🇺🇸".count`)
+- You can explain what `Package.swift` declares
 
 ## Skip
 
-Cover-to-cover TSPL, SwiftUI, SwiftData, Vapor, formal review forms. Those come later.
+Protocols beyond what you need, concurrency, SwiftUI.
