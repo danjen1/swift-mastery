@@ -18,6 +18,20 @@ SwiftData for an offline cache. This is where everything earlier comes together.
 - WWDC videos: "Discover Observation in SwiftUI", "Meet SwiftData", "Demystify SwiftUI"
 - Coursera (optional): [Meta iOS Developer](https://www.coursera.org/professional-certificates/meta-ios-developer), the SwiftUI courses only
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`AObservationTests.swift`](practice/Tests/PracticeTests/AObservationTests.swift)
+- [`BSwiftDataTests.swift`](practice/Tests/PracticeTests/BSwiftDataTests.swift)
+- [`CURLSessionTests.swift`](practice/Tests/PracticeTests/CURLSessionTests.swift)
+
+```bash
+swift test --package-path phase-10/practice
+```
+
 ## Build
 
 ### Project 10 — `NotesApp`

@@ -16,6 +16,20 @@ control. Ship a small CLI with a separate, tested storage module.
 - [`Codable`](https://developer.apple.com/documentation/swift/codable) and [`JSONEncoder`](https://developer.apple.com/documentation/foundation/jsonencoder)
 - WWDC video: "Meet Swift Testing"
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`ACodableTests.swift`](practice/Tests/PracticeTests/ACodableTests.swift)
+- [`BSwiftTestingTests.swift`](practice/Tests/PracticeTests/BSwiftTestingTests.swift)
+- [`CFilesTests.swift`](practice/Tests/PracticeTests/CFilesTests.swift)
+
+```bash
+swift test --package-path phase-01/practice
+```
+
 ## Build
 
 ### Project 01 — `todo`

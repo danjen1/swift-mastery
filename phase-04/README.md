@@ -15,6 +15,19 @@ protocol extensions.
 - WWDC videos: "Embrace Swift generics" and "Design protocol interfaces in Swift"
 - Video: [Point-Free](https://www.pointfree.co/) episodes on protocol witnesses (optional, for a different view)
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`AProtocolsTests.swift`](practice/Tests/PracticeTests/AProtocolsTests.swift)
+- [`BGenericsTests.swift`](practice/Tests/PracticeTests/BGenericsTests.swift)
+
+```bash
+swift test --package-path phase-04/practice
+```
+
 ## Build
 
 ### Project 04 — `kvstore`

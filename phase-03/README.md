@@ -15,6 +15,21 @@ and how ARC manages memory, including retain cycles and `weak`.
 - WWDC video: "Understanding Swift Performance" (value vs reference types)
 - Stanford [CS193p](https://cs193p.stanford.edu/) lecture on model design (optional)
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`AValueSemanticsTests.swift`](practice/Tests/PracticeTests/AValueSemanticsTests.swift)
+- [`BClassesARCTests.swift`](practice/Tests/PracticeTests/BClassesARCTests.swift)
+- [`CInitializationTests.swift`](practice/Tests/PracticeTests/CInitializationTests.swift)
+- [`DMoneyDatesTests.swift`](practice/Tests/PracticeTests/DMoneyDatesTests.swift)
+
+```bash
+swift test --package-path phase-03/practice
+```
+
 ## Build
 
 ### Project 03 — `library`
@@ -41,7 +56,7 @@ Design rules:
 - Errors as an enum conforming to `Error`; failing initializers or throwing `init` validate
 - `Equatable`/`Hashable` where they matter
 
-Also, as a short test-based experiment: build a tiny parent/child class pair
+Also, in [`practice/`](practice/) (`BClassesARCTests.swift`): build a tiny parent/child class pair
 with a retain cycle, prove it leaks (`deinit` never runs), then fix it with `weak`.
 
 ## Done when

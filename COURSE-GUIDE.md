@@ -21,7 +21,7 @@ real, take longer.
 | Work | Share | Purpose |
 |---|---:|---|
 | Build | ~70% | Write, build, debug, refactor |
-| Learn | ~20% | The readings, videos, and drills the phase names |
+| Learn | ~20% | Readings and videos, written up as prediction tests in `practice/` |
 | Check | ~10% | `swift test`, `swift format lint`, reading your own diff |
 
 ## How to use books, courses, and videos
@@ -39,6 +39,36 @@ A phase is done when:
 - The project builds and runs from a clean checkout following its README
 - `swift test` passes and `swift format lint -r Sources Tests` is clean
 - You can explain every **Done when** item out loud without notes
+
+## Practice: prediction tests
+
+While you read or watch, don't type examples and print them. Turn each one
+into a **test that asserts what you predict**, then run it. A failing test
+means your mental model was wrong; that is the most valuable moment in the
+course. Fix your understanding first, then the assert, and keep the wrong
+guess as a comment.
+
+Each phase has a `practice/` folder with one file per reading block. Every
+file starts with the reading it goes with and a **Pin down** list of
+questions; the tests are yours to write.
+
+```swift
+// phase-00/practice/Tests/PracticeTests/BCollectionsControlFlowTests.swift
+@Test func arraysAreValues() {
+    let a = [1, 2, 3]
+    var b = a
+    b.append(4)
+    #expect(a.count == 3)  // predicted 4: thought arrays were shared like classes
+}
+```
+
+```bash
+swift test --package-path phase-00/practice
+```
+
+Each phase's `practice/` folder is a small test-only Swift package. Phases
+08–09 list their dependencies (Vapor, Fluent) commented out in
+`Package.swift`; uncomment them when you start that phase's practice.
 
 ## Layout
 

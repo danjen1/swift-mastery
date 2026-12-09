@@ -25,7 +25,8 @@ Every phase README has the same sections: **Goal**, **Learn**, **Build**,
 **Done when**, **Skip**.
 
 1. Skim the phase README.
-2. Do the *Learn* items until you can start the project (not cover to cover).
+2. Do the *Learn* items, writing each example as a prediction test in the
+   phase's `practice/` folder.
 3. Build the project in small slices that each build and run.
 4. Stop when **Done when** is true, then tick it in `PROGRESS.md`.
 
@@ -36,7 +37,7 @@ Every phase README has the same sections: **Goal**, **Learn**, **Build**,
 ├── COURSE-GUIDE.md   Setup, habits, tooling, AI use
 ├── ROADMAP.md        Phases, hours, projects, books
 ├── PROGRESS.md       Checklist
-├── phase-00/ … 12/   One README per phase
+├── phase-00/ … 12/   One README per phase; practice/ holds your prediction tests
 ├── projects/         Your packages, one folder each
 ├── resources/        Books, courses, videos, drills
 ├── templates/        Project README + design note starters

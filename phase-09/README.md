@@ -25,6 +25,18 @@ eval "$(tools/pg.sh env)"       # DATABASE_URL, TEST_DATABASE_URL
 tools/pg.sh psql
 ```
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`AFluentTests.swift`](practice/Tests/PracticeTests/AFluentTests.swift)
+
+```bash
+swift test --package-path phase-09/practice
+```
+
 ## Build
 
 Add a Fluent implementation of `NotesRepository` and choose it by config.

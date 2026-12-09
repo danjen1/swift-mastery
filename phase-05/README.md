@@ -15,6 +15,20 @@ processes, dates, and logs, with errors a user can act on.
 - [`swift-log`](https://github.com/apple/swift-log) or [`os.Logger`](https://developer.apple.com/documentation/os/logger)
 - [`LocalizedError`](https://developer.apple.com/documentation/foundation/localizederror) for user-facing messages
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`AErrorsTests.swift`](practice/Tests/PracticeTests/AErrorsTests.swift)
+- [`BFileManagerTests.swift`](practice/Tests/PracticeTests/BFileManagerTests.swift)
+- [`CProcessTests.swift`](practice/Tests/PracticeTests/CProcessTests.swift)
+
+```bash
+swift test --package-path phase-05/practice
+```
+
 ## Build
 
 ### Project 05a — `organize`

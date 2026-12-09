@@ -15,6 +15,21 @@ higher-order functions (`map`, `filter`, `reduce`, `sorted(by:)`) fluently.
 - Hacking with Swift: [100 Days of Swift](https://www.hackingwithswift.com/100) closures days
 - Exercism Swift: `list-ops`, `flatten-array`, `sublist`
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`AOptionalsTests.swift`](practice/Tests/PracticeTests/AOptionalsTests.swift)
+- [`BClosuresTests.swift`](practice/Tests/PracticeTests/BClosuresTests.swift)
+- [`CEnumsTests.swift`](practice/Tests/PracticeTests/CEnumsTests.swift)
+- [`DMeasurementTests.swift`](practice/Tests/PracticeTests/DMeasurementTests.swift)
+
+```bash
+swift test --package-path phase-02/practice
+```
+
 ## Build
 
 ### Project 02 — `convert`

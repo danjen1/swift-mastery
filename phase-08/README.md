@@ -16,6 +16,19 @@ that don't need a running server.
 - [MDN: HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)
 - Alternative to know about: [Hummingbird](https://docs.hummingbird.codes/) (lighter framework)
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`AVaporTests.swift`](practice/Tests/PracticeTests/AVaporTests.swift)
+- [`BValidationTests.swift`](practice/Tests/PracticeTests/BValidationTests.swift)
+
+```bash
+swift test --package-path phase-08/practice
+```
+
 ## Build
 
 ### Project 08 — `notes-api`

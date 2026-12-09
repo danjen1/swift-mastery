@@ -16,6 +16,20 @@ without workarounds.
 - WWDC videos: "Meet async/await in Swift", "Explore structured concurrency in Swift", "Protect mutable state with Swift actors", "Embracing Swift concurrency"
 - Video: [Stanford CS193p](https://cs193p.stanford.edu/) multithreading lecture (optional)
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`AAsyncTests.swift`](practice/Tests/PracticeTests/AAsyncTests.swift)
+- [`BActorsTests.swift`](practice/Tests/PracticeTests/BActorsTests.swift)
+- [`CSendableTests.swift`](practice/Tests/PracticeTests/CSendableTests.swift)
+
+```bash
+swift test --package-path phase-07/practice
+```
+
 ## Build
 
 ### Project 07 — `logstats`

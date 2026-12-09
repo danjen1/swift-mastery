@@ -15,6 +15,19 @@ traits, and suites well, and know when XCTest is still needed.
 - Code coverage: `swift test --enable-code-coverage` and `xcrun llvm-cov report`
 - [swift-snapshot-testing](https://github.com/pointfreeco/swift-snapshot-testing) (optional)
 
+## Practice
+
+As you work through **Learn**, turn each example into a prediction test:
+assert what you expect, run it, and fix your understanding when it fails.
+Each file lists questions to pin down.
+
+- [`ASwiftTestingDepthTests.swift`](practice/Tests/PracticeTests/ASwiftTestingDepthTests.swift)
+- [`BRandomizedTests.swift`](practice/Tests/PracticeTests/BRandomizedTests.swift)
+
+```bash
+swift test --package-path phase-06/practice
+```
+
 ## Build
 
 Improve tests on **`todo`, `kvstore`, and `organize`**:
