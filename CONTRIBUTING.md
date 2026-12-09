@@ -3,13 +3,16 @@
 One branch per phase. Inside it: one commit per practice block, small commits
 for the project, then merge to `master` once every check passes.
 
+Branches use a slash (`phase/00`) so they never share a name with the
+`phase-00/` folder; `phase-00` would make commands like `git log` ambiguous.
+
 ## The flow at a glance
 
-1. `git switch -c phase-NN` from an up-to-date `master`
+1. `git switch -c phase/NN` from an up-to-date `master`
 2. One commit per practice block: `Practice NN-A: ...`, `Practice NN-B: ...`
 3. Small project commits, one per working slice: `wordcount: ...`
 4. Run every check, then tick the phase in `PROGRESS.md`
-5. `git merge --no-ff phase-NN` into `master`, tag `phase-NN-done`, push, delete the branch
+5. `git merge --no-ff phase/NN` into `master`, tag `phase-NN-done`, push, delete the branch
 
 Practice blocks and project slices can interleave; the commit prefixes keep
 them readable either way.
@@ -21,8 +24,8 @@ them readable either way.
 ```bash
 git switch master
 git pull
-git switch -c phase-00
-git push -u origin phase-00          # optional: backs up your work as you go
+git switch -c phase/00
+git push -u origin phase/00          # optional: backs up your work as you go
 ```
 
 Uncommitted work comes with you when you switch.
@@ -88,11 +91,11 @@ git commit -am "Mark phase 00 complete"
 
 ```bash
 git switch master
-git merge --no-ff phase-00 -m "Phase 00: language refresh and wordcount"
+git merge --no-ff phase/00 -m "Phase 00: language refresh and wordcount"
 git tag phase-00-done
 git push origin master --tags
-git branch -d phase-00
-git push origin --delete phase-00    # only if you pushed the branch
+git branch -d phase/00
+git push origin --delete phase/00    # only if you pushed the branch
 ```
 
 `--no-ff` keeps one merge commit per phase, so `git log --oneline --graph`
@@ -101,7 +104,7 @@ shows each phase as a group. Tags let you compare phases:
 
 ## Before every merge
 
-`swift format lint -r Sources Tests && swift test` in each package you touched, plus the phase's practice package must pass. Read your own diff (`git diff master...phase-NN`)
+`swift format lint -r Sources Tests && swift test` in each package you touched, plus the phase's practice package must pass. Read your own diff (`git diff master...phase/NN`)
 before merging.
 
 ## Habits
