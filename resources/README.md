@@ -38,5 +38,5 @@ What to use, roughly in course order. Phases say exactly which parts to read.
 
 ## Tools
 
-- PostgreSQL via [Apple container](https://github.com/apple/container): `tools/pg.sh` (Phase 09)
+- PostgreSQL via [Docker](https://docs.docker.com/engine/): `tools/pg.sh` (Phase 09)
 - Xcode Instruments, [package-benchmark](https://github.com/ordo-one/package-benchmark), [hyperfine](https://github.com/sharkdp/hyperfine) (Phase 11)

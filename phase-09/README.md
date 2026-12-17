@@ -6,7 +6,7 @@
 
 Persist `notes-api` in PostgreSQL with Fluent: models, migrations,
 relations, transactions, and tests against a real database. Postgres runs
-in Apple's `container` runtime.
+in Docker.
 
 ## Learn
 
@@ -14,12 +14,11 @@ in Apple's `container` runtime.
 - [Vapor: Fluent overview, models, relations, migrations, query, transactions](https://docs.vapor.codes/fluent/overview/)
 - [Fluent PostgreSQL driver](https://github.com/vapor/fluent-postgres-driver); raw SQL via [`SQLKit`](https://github.com/vapor/sql-kit) when you need it
 - [Use The Index, Luke](https://use-the-index-luke.com/) (free): indexing basics
-- Apple container: [command reference](https://github.com/apple/container/blob/main/docs/command-reference.md)
+- Docker: [CLI reference](https://docs.docker.com/reference/cli/docker/)
 
 ## Setup
 
 ```bash
-container system start
 tools/pg.sh up                  # databases: notes (dev) and notes_test (tests), port 5437
 eval "$(tools/pg.sh env)"       # DATABASE_URL, TEST_DATABASE_URL
 tools/pg.sh psql

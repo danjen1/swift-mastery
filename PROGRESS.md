@@ -5,7 +5,7 @@ Legend: `[ ]` not started · `[~]` in progress · `[x]` done
 ## Setup
 
 - [ ] `xcode-select` points at Xcode
-- [ ] `container system start` works
+- [ ] `docker info` works
 
 ## Phases
 

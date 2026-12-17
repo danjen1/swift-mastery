@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# PostgreSQL for this course, in Apple's `container` runtime (not Docker).
+# PostgreSQL for this course, in Docker.
 # Separate from every other course: own container, volume, and port.
 #
 # Usage: tools/pg.sh <command>
@@ -28,29 +28,32 @@ test_db="${app_db}_test"
 postgres_port="${SM_POSTGRES_PORT:-5437}"
 
 require_container_service() {
-  if ! command -v container >/dev/null 2>&1; then
-    echo "Apple container is not installed. See https://github.com/apple/container." >&2
+  if ! command -v docker >/dev/null 2>&1; then
+    echo "Docker is not installed. See https://docs.docker.com/engine/install/." >&2
     exit 1
   fi
-  if ! container system status >/dev/null 2>&1; then
-    echo "The container service is not running. Start it with: container system start" >&2
+  if ! docker info >/dev/null 2>&1; then
+    echo "The Docker daemon is not running. Start it with: sudo systemctl start docker" >&2
     exit 1
   fi
 }
 
-container_exists() { container inspect "${container_name}" >/dev/null 2>&1; }
-container_running() { grep -qx "${container_name}" <<<"$(container list --quiet)"; }
+container_exists() { docker container inspect "${container_name}" >/dev/null 2>&1; }
+container_running() { grep -qx "${container_name}" <<<"$(docker ps --format '{{.Names}}')"; }
 
 postgres_ready() {
-  container exec "${container_name}" pg_isready -U "${postgres_user}" -d "${app_db}" >/dev/null 2>&1
+  docker exec "${container_name}" pg_isready -h 127.0.0.1 -U "${postgres_user}" -d "${app_db}" >/dev/null 2>&1
 }
 
-# Postgres can be ready inside the VM before the published port forwards
-# connections, so also send an SSLRequest from the Mac and expect a reply.
+# Verify the published port accepts connections from the host before returning.
 postgres_reachable_from_host() {
-  local reply
-  reply="$( (printf '\x00\x00\x00\x08\x04\xd2\x16\x2f'; sleep 1) | nc -w 2 127.0.0.1 "${postgres_port}" 2>/dev/null | head -c 1 || true)"
-  [[ "${reply}" == "N" || "${reply}" == "S" ]]
+  if command -v nc >/dev/null 2>&1; then
+    local reply
+    reply="$( (printf '\x00\x00\x00\x08\x04\xd2\x16\x2f'; sleep 1) | nc -w 2 127.0.0.1 "${postgres_port}" 2>/dev/null | head -c 1 || true)"
+    [[ "${reply}" == "N" || "${reply}" == "S" ]]
+  else
+    (exec 3<>"/dev/tcp/127.0.0.1/${postgres_port}") >/dev/null 2>&1
+  fi
 }
 
 wait_for_postgres() {
@@ -63,14 +66,14 @@ wait_for_postgres() {
     sleep 1
   done
   echo "PostgreSQL did not become ready in time." >&2
-  container logs "${container_name}" >&2 || true
+  docker logs "${container_name}" >&2 || true
   exit 1
 }
 
 psql_in_container() {
   local db="$1"
   shift
-  container exec -i "${container_name}" psql -U "${postgres_user}" -d "${db}" "$@"
+  docker exec -i "${container_name}" psql -U "${postgres_user}" -d "${db}" "$@"
 }
 
 ensure_test_db() {
@@ -86,12 +89,12 @@ start_postgres() {
   if container_running; then
     echo "PostgreSQL is already running."
   elif container_exists; then
-    container start "${container_name}" >/dev/null
+    docker start "${container_name}" >/dev/null
   else
-    if ! container volume inspect "${volume_name}" >/dev/null 2>&1; then
-      container volume create "${volume_name}" >/dev/null
+    if ! docker volume inspect "${volume_name}" >/dev/null 2>&1; then
+      docker volume create "${volume_name}" >/dev/null
     fi
-    container run --detach \
+    docker run --detach \
       --name "${container_name}" \
       --env POSTGRES_DB="${app_db}" \
       --env POSTGRES_USER="${postgres_user}" \
@@ -106,7 +109,7 @@ start_postgres() {
 
 stop_postgres() {
   if container_running; then
-    container stop "${container_name}" >/dev/null
+    docker stop "${container_name}" >/dev/null
     echo "PostgreSQL stopped."
   else
     echo "PostgreSQL is not running."
@@ -116,10 +119,10 @@ stop_postgres() {
 destroy_postgres() {
   stop_postgres
   if container_exists; then
-    container delete "${container_name}" >/dev/null
+    docker rm "${container_name}" >/dev/null
   fi
-  if container volume inspect "${volume_name}" >/dev/null 2>&1; then
-    container volume delete "${volume_name}" >/dev/null
+  if docker volume inspect "${volume_name}" >/dev/null 2>&1; then
+    docker volume rm "${volume_name}" >/dev/null
   fi
   echo "PostgreSQL container and data volume removed."
 }
@@ -147,7 +150,7 @@ case "${1:-}" in
     require_running
     db="${2:-${app_db}}"
     if [[ -t 0 ]]; then
-      container exec -it "${container_name}" psql -U "${postgres_user}" -d "${db}"
+      docker exec -it "${container_name}" psql -U "${postgres_user}" -d "${db}"
     else
       psql_in_container "${db}" -v ON_ERROR_STOP=1
     fi
@@ -164,7 +167,7 @@ case "${1:-}" in
     psql_in_container "${app_db}" -q -c "drop database if exists ${test_db} with (force)"
     ensure_test_db
     ;;
-  logs) container logs "${container_name}" ;;
+  logs) docker logs "${container_name}" ;;
   destroy) destroy_postgres ;;
   *)
     echo "Usage: $0 up|down|status|psql [db]|url [test]|env|reset-test|logs|destroy" >&2

@@ -103,10 +103,9 @@ swift format lint -r Sources Tests      # check
 swift format -i -r Sources Tests        # rewrite
 ```
 
-PostgreSQL (Phase 09 onward) runs in Apple's `container` runtime, not Docker:
+PostgreSQL (Phase 09 onward) runs in Docker:
 
 ```bash
-container system start     # once per boot
 tools/pg.sh up             # creates databases `notes` and `notes_test` on port 5437
 eval "$(tools/pg.sh env)"  # exports DATABASE_URL and TEST_DATABASE_URL
 tools/pg.sh psql
