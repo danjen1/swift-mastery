@@ -20,3 +20,22 @@
 // - `??` with nil and non-nil
 
 import Testing
+
+@Test func arithmetic() {
+  let a: Int = 7 / 2
+  #expect(a == 3)
+  let b: Int = -7 / 2
+  #expect(b == -3)
+  let c: Int = -7 % 2
+  #expect(c == -1)
+  let d: Double = 7.0 / 2
+  #expect(d == 3.5)
+}
+
+@Test func stringCount() {
+  let flag = "🇺🇸"
+  #expect(flag.count == 1)
+  #expect(flag.unicodeScalars.count == 2)
+  #expect(flag.utf8.count == 8)
+
+}
