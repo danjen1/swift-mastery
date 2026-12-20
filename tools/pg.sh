@@ -27,6 +27,29 @@ app_db="${POSTGRES_DB:-notes}"
 test_db="${app_db}_test"
 postgres_host="${PG_HOST:-localhost}"
 postgres_port="${SM_POSTGRES_PORT:-5437}"
+repo_name="$(basename -- "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)")"
+
+is_remote_host() {
+  [[ "${postgres_host}" != "localhost" && "${postgres_host}" != "127.0.0.1" ]]
+}
+
+remote_pg() {
+  local cmd="~/workspace/labs/${repo_name}/tools/pg.sh"
+  local arg
+  for arg in "$@"; do
+    cmd+=" $(printf '%q' "${arg}")"
+  done
+  ssh "${PG_SSH_HOST:-${postgres_host}}" "${cmd}"
+}
+
+remote_pg_tty() {
+  local cmd="~/workspace/labs/${repo_name}/tools/pg.sh"
+  local arg
+  for arg in "$@"; do
+    cmd+=" $(printf '%q' "${arg}")"
+  done
+  ssh -t "${PG_SSH_HOST:-${postgres_host}}" "${cmd}"
+}
 
 require_container_service() {
   if ! command -v docker >/dev/null 2>&1; then
@@ -50,10 +73,10 @@ postgres_ready() {
 postgres_reachable_from_host() {
   if command -v nc >/dev/null 2>&1; then
     local reply
-    reply="$( (printf '\x00\x00\x00\x08\x04\xd2\x16\x2f'; sleep 1) | nc -w 2 127.0.0.1 "${postgres_port}" 2>/dev/null | head -c 1 || true)"
+    reply="$( (printf '\x00\x00\x00\x08\x04\xd2\x16\x2f'; sleep 1) | nc -w 2 "${postgres_host}" "${postgres_port}" 2>/dev/null | head -c 1 || true)"
     [[ "${reply}" == "N" || "${reply}" == "S" ]]
   else
-    (exec 3<>"/dev/tcp/127.0.0.1/${postgres_port}") >/dev/null 2>&1
+    (exec 3<>"/dev/tcp/${postgres_host}/${postgres_port}") >/dev/null 2>&1
   fi
 }
 
@@ -108,6 +131,7 @@ start_postgres() {
       fi
     fi
     docker run --detach \
+      --restart unless-stopped \
       --name "${container_name}" \
       --env POSTGRES_DB="${app_db}" \
       --env POSTGRES_USER="${postgres_user}" \
@@ -152,20 +176,46 @@ url_for() {
 }
 
 case "${1:-}" in
-  up) require_container_service; start_postgres ;;
-  down) require_container_service; stop_postgres ;;
+  up)
+    if is_remote_host; then remote_pg "$@"; else require_container_service; start_postgres; fi
+    ;;
+  down)
+    if is_remote_host; then remote_pg "$@"; else require_container_service; stop_postgres; fi
+    ;;
   status)
-    require_container_service
-    if container_running; then echo "running on localhost:${postgres_port}"; else echo "stopped"; fi
+    if is_remote_host; then
+      if postgres_reachable_from_host; then
+        echo "running on ${postgres_host}:${postgres_port}"
+      else
+        echo "stopped/unreachable (${postgres_host}:${postgres_port})"
+      fi
+    else
+      require_container_service
+      if container_running; then echo "running on localhost:${postgres_port}"; else echo "stopped"; fi
+    fi
     ;;
   psql)
-    require_container_service
-    require_running
     db="${2:-${app_db}}"
-    if [[ -t 0 ]]; then
-      docker exec -it "${container_name}" psql -U "${postgres_user}" -d "${db}"
+    if is_remote_host; then
+      if command -v psql >/dev/null 2>&1; then
+        if [[ -t 0 ]]; then
+          psql "$(url_for "${db}")"
+        else
+          psql "$(url_for "${db}")" -v ON_ERROR_STOP=1
+        fi
+      elif [[ -t 0 ]]; then
+        remote_pg_tty "$@"
+      else
+        remote_pg "$@"
+      fi
     else
-      psql_in_container "${db}" -v ON_ERROR_STOP=1
+      require_container_service
+      require_running
+      if [[ -t 0 ]]; then
+        docker exec -it "${container_name}" psql -U "${postgres_user}" -d "${db}"
+      else
+        psql_in_container "${db}" -v ON_ERROR_STOP=1
+      fi
     fi
     ;;
   url)
@@ -176,13 +226,21 @@ case "${1:-}" in
     echo "export TEST_DATABASE_URL=$(url_for "${test_db}")"
     ;;
   reset-test)
-    require_container_service
-    require_running
-    psql_in_container "${app_db}" -q -c "drop database if exists ${test_db} with (force)"
-    ensure_test_db
+    if is_remote_host; then
+      remote_pg "$@"
+    else
+      require_container_service
+      require_running
+      psql_in_container "${app_db}" -q -c "drop database if exists ${test_db} with (force)"
+      ensure_test_db
+    fi
     ;;
-  logs) require_container_service; docker logs "${container_name}" ;;
-  destroy) require_container_service; destroy_postgres ;;
+  logs)
+    if is_remote_host; then remote_pg "$@"; else require_container_service; docker logs "${container_name}"; fi
+    ;;
+  destroy)
+    if is_remote_host; then remote_pg "$@"; else require_container_service; destroy_postgres; fi
+    ;;
   *)
     echo "Usage: $0 up|down|status|psql [db]|url [test]|env|reset-test|logs|destroy" >&2
     exit 1
