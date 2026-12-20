@@ -51,7 +51,7 @@ An Xcode project in `projects/10-NotesApp`. Pick **macOS 27** or **iOS 27** for 
    (`VersionedSchema` + `SchemaMigrationPlan`).
 4. **Polish (~10h):** loading, empty, and error states; accessibility labels; keyboard shortcuts (macOS) or swipe actions (iOS).
 
-Run the server with `swift run` (or in Apple `container`) and Postgres via `tools/pg.sh up`.
+Run the server with `swift run` (or in Docker) and Postgres via `tools/pg.sh up`.
 
 ## Done when
 

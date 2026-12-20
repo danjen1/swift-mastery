@@ -41,5 +41,5 @@ Every phase README has the same sections: **Goal**, **Learn**, **Build**,
 ├── projects/         Your packages, one folder each
 ├── resources/        Books, courses, videos, drills
 ├── templates/        Project README + design note starters
-└── tools/pg.sh       PostgreSQL in Apple `container` (Phase 09+)
+└── tools/pg.sh       PostgreSQL in Docker (Phase 09+)
 ```

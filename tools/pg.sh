@@ -25,6 +25,7 @@ postgres_user="${POSTGRES_USER:-course}"
 postgres_password="${POSTGRES_PASSWORD:-course}"
 app_db="${POSTGRES_DB:-notes}"
 test_db="${app_db}_test"
+postgres_host="${PG_HOST:-localhost}"
 postgres_port="${SM_POSTGRES_PORT:-5437}"
 
 require_container_service() {
@@ -94,12 +95,24 @@ start_postgres() {
     if ! docker volume inspect "${volume_name}" >/dev/null 2>&1; then
       docker volume create "${volume_name}" >/dev/null
     fi
+    local -a publish_args=(--publish "127.0.0.1:${postgres_port}:5432")
+    if [[ -n "${PG_BIND_HOST:-}" ]]; then
+      if [[ "${PG_BIND_HOST}" != "127.0.0.1" ]]; then
+        publish_args+=(--publish "${PG_BIND_HOST}:${postgres_port}:5432")
+      fi
+    elif command -v tailscale >/dev/null 2>&1; then
+      local ts_ip
+      ts_ip="$(tailscale ip -4 2>/dev/null | head -n 1 || true)"
+      if [[ -n "${ts_ip}" ]]; then
+        publish_args+=(--publish "${ts_ip}:${postgres_port}:5432")
+      fi
+    fi
     docker run --detach \
       --name "${container_name}" \
       --env POSTGRES_DB="${app_db}" \
       --env POSTGRES_USER="${postgres_user}" \
       --env POSTGRES_PASSWORD="${postgres_password}" \
-      --publish "127.0.0.1:${postgres_port}:5432" \
+      "${publish_args[@]}" \
       --volume "${volume_name}:/var/lib/postgresql" \
       "${image}" >/dev/null
   fi
@@ -135,18 +148,18 @@ require_running() {
 }
 
 url_for() {
-  echo "postgresql://${postgres_user}:${postgres_password}@localhost:${postgres_port}/$1"
+  echo "postgresql://${postgres_user}:${postgres_password}@${postgres_host}:${postgres_port}/$1"
 }
 
-require_container_service
-
 case "${1:-}" in
-  up) start_postgres ;;
-  down) stop_postgres ;;
+  up) require_container_service; start_postgres ;;
+  down) require_container_service; stop_postgres ;;
   status)
+    require_container_service
     if container_running; then echo "running on localhost:${postgres_port}"; else echo "stopped"; fi
     ;;
   psql)
+    require_container_service
     require_running
     db="${2:-${app_db}}"
     if [[ -t 0 ]]; then
@@ -163,12 +176,13 @@ case "${1:-}" in
     echo "export TEST_DATABASE_URL=$(url_for "${test_db}")"
     ;;
   reset-test)
+    require_container_service
     require_running
     psql_in_container "${app_db}" -q -c "drop database if exists ${test_db} with (force)"
     ensure_test_db
     ;;
-  logs) docker logs "${container_name}" ;;
-  destroy) destroy_postgres ;;
+  logs) require_container_service; docker logs "${container_name}" ;;
+  destroy) require_container_service; destroy_postgres ;;
   *)
     echo "Usage: $0 up|down|status|psql [db]|url [test]|env|reset-test|logs|destroy" >&2
     exit 1
