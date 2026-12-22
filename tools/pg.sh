@@ -25,7 +25,15 @@ postgres_user="${POSTGRES_USER:-course}"
 postgres_password="${POSTGRES_PASSWORD:-course}"
 app_db="${POSTGRES_DB:-notes}"
 test_db="${app_db}_test"
-postgres_host="${PG_HOST:-localhost}"
+if [[ -z "${PG_HOST:-}" ]]; then
+  if [[ "$(hostname -s 2>/dev/null || uname -n)" == "omarchy-mac" ]]; then
+    postgres_host="omarchy76"
+  else
+    postgres_host="localhost"
+  fi
+else
+  postgres_host="${PG_HOST}"
+fi
 postgres_port="${SM_POSTGRES_PORT:-5437}"
 repo_name="$(basename -- "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)")"
 
