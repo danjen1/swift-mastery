@@ -42,20 +42,24 @@ is_remote_host() {
 }
 
 remote_pg() {
-  local cmd="~/workspace/labs/${repo_name}/tools/pg.sh"
+  local cmd="\$HOME/workspace/labs/${repo_name}/tools/pg.sh"
   local arg
   for arg in "$@"; do
     cmd+=" $(printf '%q' "${arg}")"
   done
+  # cmd is intentionally assembled locally with escaped args
+  # shellcheck disable=SC2029
   ssh "${PG_SSH_HOST:-${postgres_host}}" "${cmd}"
 }
 
 remote_pg_tty() {
-  local cmd="~/workspace/labs/${repo_name}/tools/pg.sh"
+  local cmd="\$HOME/workspace/labs/${repo_name}/tools/pg.sh"
   local arg
   for arg in "$@"; do
     cmd+=" $(printf '%q' "${arg}")"
   done
+  # cmd is intentionally assembled locally with escaped args
+  # shellcheck disable=SC2029
   ssh -t "${PG_SSH_HOST:-${postgres_host}}" "${cmd}"
 }
 
