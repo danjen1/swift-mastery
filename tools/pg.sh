@@ -42,7 +42,7 @@ is_remote_host() {
 }
 
 remote_pg() {
-  local cmd="\$HOME/workspace/labs/${repo_name}/tools/pg.sh"
+  local cmd="\$HOME/Workspace/labs/${repo_name}/tools/pg.sh"
   local arg
   for arg in "$@"; do
     cmd+=" $(printf '%q' "${arg}")"
@@ -53,7 +53,7 @@ remote_pg() {
 }
 
 remote_pg_tty() {
-  local cmd="\$HOME/workspace/labs/${repo_name}/tools/pg.sh"
+  local cmd="\$HOME/Workspace/labs/${repo_name}/tools/pg.sh"
   local arg
   for arg in "$@"; do
     cmd+=" $(printf '%q' "${arg}")"
