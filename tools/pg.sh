@@ -26,7 +26,7 @@ postgres_password="${POSTGRES_PASSWORD:-course}"
 app_db="${POSTGRES_DB:-notes}"
 test_db="${app_db}_test"
 if [[ -z "${PG_HOST:-}" ]]; then
-  if [[ "$(hostname -s 2>/dev/null || uname -n)" == "omarchy-mac" ]]; then
+  if [[ "$(hostname -s 2>/dev/null || uname -n)" == "djmbp-omarchy" ]]; then
     postgres_host="omarchy76"
   else
     postgres_host="localhost"
