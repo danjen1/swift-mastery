@@ -27,7 +27,7 @@ app_db="${POSTGRES_DB:-notes}"
 test_db="${app_db}_test"
 if [[ -z "${PG_HOST:-}" ]]; then
   case "$(hostname -s 2>/dev/null || uname -n)" in
-    djmbp-fedora|djmbp-omarchy|omarchy-mac) postgres_host="omarchy76" ;;
+    djmbp-fedora) postgres_host="fedora76" ;;
     *) postgres_host="localhost" ;;
   esac
 else
